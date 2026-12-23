@@ -1,0 +1,17 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# AWS SAM
+.aws-sam/
+
+# Environment variables and credentials
+.env
+.env.*
+.aws/
+
+# Local editor-generated files
+.github/
