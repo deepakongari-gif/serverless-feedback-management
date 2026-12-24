@@ -1,4 +1,3 @@
-
 # Serverless Feedback Management System
 
 A serverless application built using AWS services to collect, validate, and store user feedback securely and efficiently.
@@ -15,7 +14,7 @@ The application follows a serverless architecture:
 4. Valid feedback is stored in DynamoDB.
 5. The API returns an appropriate response.
 
-See [`architecture/architecture.md`](architecture/architecture.md) for the architecture details.
+See [`architecture/architecture.md`](architecture/architecture.md) for architecture details.
 
 ## Technology Stack
 
@@ -26,7 +25,7 @@ See [`architecture/architecture.md`](architecture/architecture.md) for the archi
 - **Database:** Amazon DynamoDB
 - **Infrastructure as Code:** AWS SAM
 - **Testing:** Pytest
-- **Containerization:** Docker (for SAM container builds)
+- **SDK:** Boto3
 
 ## Project Structure
 
@@ -36,7 +35,8 @@ serverless-feedback-management/
 │   └── architecture.md
 ├── src/
 │   ├── __init__.py
-│   └── lambda_function.py
+│   ├── lambda_function.py
+│   └── requirements.txt
 ├── tests/
 │   └── test_lambda_function.py
 ├── .gitignore
@@ -85,38 +85,47 @@ serverless-feedback-management/
 
 ## Configuration
 
-- Runtime: Python 3.11
-- AWS Region: `ap-south-1`
-- Lambda Memory: 128 MB
-- Lambda Timeout: 5 seconds
-- DynamoDB Billing: On-demand (`PAY_PER_REQUEST`)
+- **Runtime:** Python 3.11
+- **AWS Region:** `ap-south-1`
+- **Lambda Memory:** 128 MB
+- **Lambda Timeout:** 5 seconds
+- **DynamoDB Billing:** On-demand (`PAY_PER_REQUEST`)
 
 ## Local Setup and Testing
 
+Create and activate a Python virtual environment:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
 Install dependencies:
 
-```bash
+```powershell
 pip install -r requirements.txt
 pip install pytest
 ```
 
 Run unit tests:
 
-```bash
+```powershell
 python -m pytest tests/ -v
 ```
 
 Validate the SAM template:
 
-```bash
+```powershell
 sam validate --lint --region ap-south-1
 ```
 
 Build the application:
 
-```bash
-sam build --use-container
+```powershell
+sam build
 ```
+
+Docker is not required for the successful local build performed using the above command.
 
 ## Performance Considerations
 
@@ -125,13 +134,13 @@ The DynamoDB resource is initialized outside the Lambda handler to allow reuse a
 ## Security
 
 - IAM permissions follow the principle of least privilege.
-- Lambda is granted write access to the designated DynamoDB table.
+- Lambda is granted `dynamodb:PutItem` access only to the designated DynamoDB table.
 - Input validation is performed before database operations.
 - Credentials and environment-specific secrets are not committed to the repository.
 
 ## Deployment Status
 
-**Current status:** Local implementation and unit tests completed. SAM build and template validation successful. AWS deployment is pending.
+**Current status:** Local implementation, unit tests, SAM template validation, and SAM build completed successfully. AWS deployment is pending.
 
 ## Author
 
