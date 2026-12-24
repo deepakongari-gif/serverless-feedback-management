@@ -86,7 +86,7 @@ serverless-feedback-management/
 ## Configuration
 
 - **Runtime:** Python 3.11
-- **AWS Region:** `ap-south-1`
+- **AWS Region:** `ap-southeast-2`
 - **Lambda Memory:** 128 MB
 - **Lambda Timeout:** 5 seconds
 - **DynamoDB Billing:** On-demand (`PAY_PER_REQUEST`)
@@ -116,7 +116,7 @@ python -m pytest tests/ -v
 Validate the SAM template:
 
 ```powershell
-sam validate --lint --region ap-south-1
+sam validate --lint --region ap-southeast-2
 ```
 
 Build the application:
@@ -140,7 +140,14 @@ The DynamoDB resource is initialized outside the Lambda handler to allow reuse a
 
 ## Deployment Status
 
-**Current status:** Local implementation, unit tests, SAM template validation, and SAM build completed successfully. AWS deployment is pending.
+**Current status:** Successfully deployed to AWS in the Asia Pacific (Sydney) region. All five unit tests pass, SAM validation and build completed successfully, and a live API-to-DynamoDB integration test passed.
+
+- **API endpoint:** `https://w1yage1l3d.execute-api.ap-southeast-2.amazonaws.com/feedback`
+- **Method:** `POST`
+- **DynamoDB table:** `serverless-feedback-management-FeedbackTable-1MOHGFKBP8NPN`
+- **Stack:** `serverless-feedback-management`
+- **Region:** `ap-southeast-2`
+- **Authentication:** The API currently has no authentication. Do not use it to submit sensitive information.
 
 ## Author
 

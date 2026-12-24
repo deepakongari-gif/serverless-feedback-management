@@ -13,7 +13,7 @@ logger.setLevel(logging.INFO)
 # Initialize DynamoDB outside the handler
 dynamodb = boto3.resource(
     "dynamodb",
-    region_name=os.environ.get("AWS_REGION", "ap-south-1")
+    region_name=os.environ.get("AWS_REGION", "ap-southeast-2")
 )
 
 TABLE_NAME = os.environ.get("TABLE_NAME", "FeedbackTable")

@@ -42,15 +42,20 @@ The Serverless Feedback Management System is a cloud-based application designed 
 ## 6. Deployment Configuration
 
 - **Runtime:** Python 3.11
-- **Region:** Asia Pacific (Mumbai) – `ap-south-1`
 - **Database:** DynamoDB on-demand billing (`PAY_PER_REQUEST`)
 - **API:** API Gateway HTTP API
 - **Infrastructure:** AWS SAM
 - **Lambda Memory:** 128 MB
 - **Lambda Timeout:** 5 seconds
 
-## 7. Current Status
+## 7. Deployment Details
 
-The Lambda function and unit tests have been implemented successfully. All five unit tests pass. SAM template validation and local build have also completed successfully.
-
-AWS cloud deployment is pending.
+- **Deployment status:** Successfully deployed to AWS.
+- **CloudFormation stack:** `serverless-feedback-management`
+- **Region:** `ap-southeast-2` (Asia Pacific - Sydney)
+- **API endpoint:** `https://w1yage1l3d.execute-api.ap-southeast-2.amazonaws.com/feedback`
+- **HTTP method:** `POST`
+- **DynamoDB table:** `serverless-feedback-management-FeedbackTable-1MOHGFKBP8NPN`
+- **Integration test:** Successful feedback submission through API Gateway and verification of the stored record in DynamoDB.
+- **Unit tests:** All five tests passed.
+- **Authentication:** The API currently has no authentication; it is a public endpoint.
